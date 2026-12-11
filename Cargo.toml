@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/just-screenshot-core", "crates/just-screenshot-ffi", "crates/just-screenshot-app"]
+# 不再设置 default-members：直接 `cargo build --release` 就会产出桌面 exe。
+# 只想跑纯逻辑层时用 `cargo test -p just-screenshot-core -p just-screenshot-ffi`。
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["JustScreenshot contributors"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+strip = true
+codegen-units = 1
+# 不设 panic = "abort"：just-screenshot-ffi 的所有 extern "C" 入口依赖 catch_unwind 兜底

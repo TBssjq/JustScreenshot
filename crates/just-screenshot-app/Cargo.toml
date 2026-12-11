@@ -1,0 +1,32 @@
+[package]
+name = "just-screenshot-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "JustScreenshot：微信/QQ 风格全屏覆盖层桌面应用"
+
+[[bin]]
+name = "just-screenshot"
+path = "src/main.rs"
+
+[dependencies]
+just-screenshot-core = { path = "../just-screenshot-core" }
+eframe = "0.35"
+egui = "0.35"
+# 锁定 0.9.10：该版本的 Monitor::{x,y,scale_factor,capture_image} 与
+# Window::{x,y,width,height,title,is_minimized} 一律返回 XCapResult<T>，
+# capture.rs / enumerate_windows 已按此签名编写。
+xcap = "=0.9.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+arboard = "3.6"
+global-hotkey = "0.10"
+# tray-icon 0.25 起没有 "menu" feature：muda 是必需依赖，
+# tray_icon::menu 模块始终可用（默认 features 为 muda-libxdo + libappindicator）。
+tray-icon = "0.25"
+ab_glyph = "0.2"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"

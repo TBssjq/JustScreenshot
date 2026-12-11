@@ -1,0 +1,15 @@
+[package]
+name = "just-screenshot-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "JustScreenshot C ABI 插件层：可被 Qt / C# / Electron 等宿主调用"
+
+[lib]
+name = "just_screenshot_ffi"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+just-screenshot-core = { path = "../just-screenshot-core" }

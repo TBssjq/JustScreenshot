@@ -1,0 +1,14 @@
+[package]
+name = "just-screenshot-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "JustScreenshot：零依赖的截图编辑内核（选区/标注/马赛克/撤销/放大器/渲染）"
+
+[dependencies]
+# 刻意保持零外部依赖：cargo test -p just-screenshot-core 无需联网、无需系统图形库。
+
+[lib]
+name = "just_screenshot_core"
+path = "src/lib.rs"
